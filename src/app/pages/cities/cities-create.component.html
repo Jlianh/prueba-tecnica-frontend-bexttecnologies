@@ -1,0 +1,58 @@
+<div class="page-container">
+    <div class="page-header">
+        <h1>Crear Ciudad</h1>
+        <p class="subtitle">Ingresa los datos de la nueva ciudad</p>
+    </div>
+
+    <div class="content-card">
+        <form [formGroup]="cityForm">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Nombre de la Ciudad</label>
+                        <input type="text" id="name" class="form-control"
+                            [ngClass]="{ 'is-invalid': submitted && f['name'].errors }" formControlName="name"
+                            placeholder="Ej: Bogotá" />
+                        @if (submitted && f['name'].errors) {
+                        <div class="invalid-feedback">
+                            @if (f['name'].errors['required']) {
+                            <span>El nombre es requerido</span>
+                            }
+                            @if (f['name'].errors['minlength']) {
+                            <span>El nombre debe tener al menos 3 caracteres</span>
+                            }
+                        </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="department" class="form-label">Departamento</label>
+                        <select name="departamentId" id="departament" formControlName="departamentId" class="form-control"
+                            placeholder="Seleccione un departamento"
+                            [ngClass]="{ 'is-invalid': submitted && f['departamentId'].errors }">
+                            <option value="">Seleccione un departamento</option>
+                            @for (departament of departaments; track $index) {
+                            <option [value]="departament.id">{{ departament.name }}</option>
+                            }
+                        </select>
+                        @if (submitted && f['departamentId'].errors) {
+                        <div class="invalid-feedback">
+                            <span>El departamento es requerido</span>
+                        </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary-custom" (click)="onSubmit()">
+                    <i class="bi bi-check-circle"></i> Guardar Ciudad
+                </button>
+                <button type="reset" class="btn btn-secondary ms-2">
+                    <i class="bi bi-arrow-clockwise"></i> Limpiar Formulario
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,39 @@
+<div class="page-container">
+    <div class="page-header">
+        <h1>Crear País</h1>
+        <p class="subtitle">Ingresa los datos del nuevo país</p>
+    </div>
+
+    <div class="content-card">
+        <form [formGroup]="countryForm">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Nombre del País</label>
+                        <input type="text" id="name" class="form-control"
+                            [ngClass]="{ 'is-invalid': submitted && f['name'].errors }" formControlName="name"
+                            placeholder="Ej: Colombia" />
+                        @if (submitted && f['name'].errors) {
+                        <div class="invalid-feedback">
+                            @if (f['name'].errors['required']) {
+                            <span>El nombre es requerido</span>
+                            }
+                            @if (f['name'].errors['minlength']) {
+                            <span>El nombre debe tener al menos 3 caracteres</span>
+                            }
+                        </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary-custom" (click)="onSubmit()">
+                    <i class="bi bi-check-circle"></i> Guardar País
+                </button>
+                <button type="reset" class="btn btn-secondary ms-2">
+                    <i class="bi bi-arrow-clockwise"></i> Limpiar Formulario
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

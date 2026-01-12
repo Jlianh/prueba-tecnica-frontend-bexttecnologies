@@ -1,0 +1,104 @@
+.sidebar {
+  height: 100%;
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.menu {
+  padding: 0;
+}
+
+.menu-section {
+  border-bottom: 1px solid #333333;
+}
+
+.menu-item {
+  width: 100%;
+  background: none;
+  border: none;
+  color: #ffffff;
+  padding: 15px 20px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.menu-item:hover {
+  background-color: #1a1a1a;
+  color: #A61F2B;
+  padding-left: 25px;
+}
+
+.menu-item.active {
+  background-color: #1a1a1a;
+  color: #A61F2B;
+}
+
+.menu-label {
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.submenu {
+  max-height: 0;
+  overflow: hidden;
+  background-color: #0d0d0d;
+  transition: max-height 0.3s ease;
+}
+
+.submenu.active {
+  max-height: 200px;
+}
+
+.submenu-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px 12px 40px;
+  color: #CBC8C7;
+  text-decoration: none;
+  font-size: 13px;
+  transition: all 0.3s ease;
+  border-left: 3px solid transparent;
+}
+
+.submenu-item:hover {
+  background-color: #1a1a1a;
+  color: #A61F2B;
+  border-left-color: #A61F2B;
+  padding-left: 45px;
+}
+
+.submenu-item.active-link {
+  background-color: #1a1a1a;
+  color: #A61F2B;
+  border-left-color: #A61F2B;
+  font-weight: 600;
+}
+
+.bi {
+  margin-right: 8px;
+  font-size: 12px;
+}
+
+.bi-chevron-down,
+.bi-chevron-up {
+  font-size: 14px;
+  transition: transform 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .menu-item {
+    padding: 12px 15px;
+    font-size: 13px;
+  }
+
+  .submenu-item {
+    padding: 10px 15px 10px 35px;
+    font-size: 12px;
+  }
+}

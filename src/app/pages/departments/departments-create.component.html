@@ -1,0 +1,58 @@
+<div class="page-container">
+    <div class="page-header">
+        <h1>Crear Departamento</h1>
+        <p class="subtitle">Ingresa los datos del nuevo departamento</p>
+    </div>
+
+    <div class="content-card">
+        <form [formGroup]="departmentForm">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Nombre del Departamento</label>
+                        <input type="text" id="name" class="form-control"
+                            [ngClass]="{ 'is-invalid': submitted && f['name'].errors }" formControlName="name"
+                            placeholder="Ej: Cundinamarca" />
+                        @if (submitted && f['name'].errors) {
+                        <div class="invalid-feedback">
+                            @if (f['name'].errors['required']) {
+                            <span>El nombre es requerido</span>
+                            }
+                            @if (f['name'].errors['minlength']) {
+                            <span>El nombre debe tener al menos 3 caracteres</span>
+                            }
+                        </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="country" class="form-label">País</label>
+                        <select name="countryId" id="country" formControlName="countryId" class="form-control" placeholder="Seleccione un país"
+                            [ngClass]="{ 'is-invalid': submitted && f['countryId'].errors }">
+                            <option value="">Seleccione un país</option>
+                            @for (country of countries; track $index) {
+                            <option [value]="country.id">{{ country.name }}</option>
+                            }
+                        </select>
+                        @if (submitted && f['countryId'].errors) {
+                        <div class="invalid-feedback">
+                            <span>El país es requerido</span>
+                        </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary-custom"(click)="onSubmit()">
+                        <i class="bi bi-check-circle"></i> Guardar Departamento
+                    </button>
+                    <button type="reset" class="btn btn-secondary ms-2">
+                        <i class="bi bi-arrow-clockwise"></i> Limpiar Formulario
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

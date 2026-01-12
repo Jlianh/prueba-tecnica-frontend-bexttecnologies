@@ -1,0 +1,21 @@
+<div class="sidebar">
+  <div class="menu">
+    @for (item of menuItems; track $index) {
+    <div class="menu-section">
+      <button class="menu-item" (click)="toggleMenu(item)" [class.active]="item.expanded">
+        <span class="menu-label">{{ item.label }}</span>
+        <i class="bi" [ngClass]="item.expanded ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
+      </button>
+
+      <div class="submenu" [ngClass]="{ active: item.expanded }">
+        @for (subitem of item.subitems; track $index) {
+        <a [routerLink]="subitem.route" routerLinkActive="active-link" class="submenu-item">
+          <i class="bi bi-dot"></i>
+          <span>{{ subitem.label }}</span>
+        </a>
+        }
+      </div>
+    </div>
+    }
+  </div>
+</div>
